@@ -1,0 +1,6 @@
+Database file: stock_market_chatbot.db
+
+Ye file dikh rahi hai?
+Agar haan, to database file bhi same folder mein hai!
+
+File Explorer refresh karo (F5)

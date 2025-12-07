@@ -1,0 +1,5 @@
+Database file: stock_market_chatbot.db
+Location: C:\Users\hp\Desktop\stock market\backend
+Size: 32 KB
+
+Ye file dikh rahi hai? Agar haan, to database file bhi same folder mein hai!

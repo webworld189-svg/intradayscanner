@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "होम",
+    "generator": "जेनरेटर",
+    "about": "के बारे में",
+    "faq": "सवाल-जवाब",
+    "contact": "संपर्क",
+    "login": "लॉगिन",
+    "register": "रजिस्टर",
+    "dashboard": "डैशबोर्ड",
+    "admin": "एडमिन"
+  },
+  "home": {
+    "title": "पेशेवर हाउस प्लान जेनरेटर",
+    "subtitle": "अपने सपनों के घर के लिए शानदार 2D फ्लोर प्लान और 3D मॉडल बनाएं",
+    "getStarted": "शुरू करें",
+    "features": "विशेषताएं"
+  },
+  "form": {
+    "plotSize": "प्लॉट आकार",
+    "unit": "इकाई",
+    "floors": "मंजिलों की संख्या",
+    "bedrooms": "बेडरूम (BHK)",
+    "bathrooms": "बाथरूम",
+    "rooms": "कमरे",
+    "ceilingHeight": "छत की ऊंचाई (फीट)",
+    "roofType": "छत का प्रकार",
+    "style": "वास्तुकला शैली",
+    "furnitureStyle": "फर्नीचर और इंटीरियर शैली",
+    "orientation": "दिशा",
+    "specialFeatures": "विशेष सुविधाएं",
+    "customNotes": "कस्टम नोट्स / अनुरोध",
+    "submit": "प्लान जेनरेट करें"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफल",
+    "download": "डाउनलोड",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "submit": "जमा करें"
+  }
+}
+

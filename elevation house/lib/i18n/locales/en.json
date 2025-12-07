@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Home",
+    "generator": "Generator",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "admin": "Admin"
+  },
+  "home": {
+    "title": "Professional House Plan Generator",
+    "subtitle": "Create stunning 2D floor plans and 3D models for your dream home",
+    "getStarted": "Get Started",
+    "features": "Features"
+  },
+  "form": {
+    "plotSize": "Plot Size",
+    "unit": "Unit",
+    "floors": "Number of Floors",
+    "bedrooms": "Bedrooms (BHK)",
+    "bathrooms": "Bathrooms",
+    "rooms": "Rooms",
+    "ceilingHeight": "Ceiling Height (ft)",
+    "roofType": "Roof Type",
+    "style": "Architecture Style",
+    "furnitureStyle": "Furniture & Interior Style",
+    "orientation": "Orientation",
+    "specialFeatures": "Special Features",
+    "customNotes": "Custom Notes / Requests",
+    "submit": "Generate Plan"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "download": "Download",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit"
+  }
+}
+

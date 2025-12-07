@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intraday Scanner - Premium Trading Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>📈 Intraday Scanner</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#scanner">Scanner</a>
+                <a href="#indices">Indices</a>
+                <a href="#pricing">Pricing</a>
+                <button class="btn-demo" id="demoBtn">Get Free Demo</button>
+                <button class="btn-theme" id="themeToggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Real-Time Trading Scanner</h2>
+                <p>Advanced intraday scanner with AI-powered strategy analysis</p>
+                <div class="hero-stats" id="heroStats">
+                    <div class="stat-card">
+                        <div class="stat-label">Nifty</div>
+                        <div class="stat-value" id="niftyValue">--</div>
+                        <div class="stat-change" id="niftyChange">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">BankNifty</div>
+                        <div class="stat-value" id="bankniftyValue">--</div>
+                        <div class="stat-change" id="bankniftyChange">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">API Status</div>
+                        <div class="stat-value" id="apiStatus">Checking...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Possible Top Gainer -->
+    <section class="scanner-section" id="scanner">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Possible Top Gainer</h2>
+                <p>High-probability bullish candidates based on advanced strategy</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="cash">Cash</button>
+                <button class="tab-btn" data-category="future">Future</button>
+            </div>
+            <div class="scanner-controls">
+                <input type="text" class="search-input" id="gainerSearch" placeholder="Search stocks...">
+                <select class="sort-select" id="gainerSort">
+                    <option value="score">Sort by Score</option>
+                    <option value="change">Sort by Change %</option>
+                    <option value="volume">Sort by Volume</option>
+                </select>
+            </div>
+            <div class="scanner-grid" id="possibleGainers">
+                <div class="loading">Loading possible top gainers...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Possible Top Loser -->
+    <section class="scanner-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📉 Possible Top Loser</h2>
+                <p>High-probability bearish candidates based on advanced strategy</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="cash">Cash</button>
+                <button class="tab-btn" data-category="future">Future</button>
+            </div>
+            <div class="scanner-controls">
+                <input type="text" class="search-input" id="loserSearch" placeholder="Search stocks...">
+                <select class="sort-select" id="loserSort">
+                    <option value="score">Sort by Score</option>
+                    <option value="change">Sort by Change %</option>
+                    <option value="volume">Sort by Volume</option>
+                </select>
+            </div>
+            <div class="scanner-grid" id="possibleLosers">
+                <div class="loading">Loading possible top losers...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Top Gainer -->
+    <section class="scanner-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📊 Real Top Gainer (Live)</h2>
+                <p>Real-time top gainers from market data</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="cash">Cash</button>
+                <button class="tab-btn" data-category="future">Future</button>
+            </div>
+            <div class="scanner-grid" id="realGainers">
+                <div class="loading">Loading real top gainers...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Top Loser -->
+    <section class="scanner-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📊 Real Top Loser (Live)</h2>
+                <p>Real-time top losers from market data</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">All</button>
+                <button class="tab-btn" data-category="cash">Cash</button>
+                <button class="tab-btn" data-category="future">Future</button>
+            </div>
+            <div class="scanner-grid" id="realLosers">
+                <div class="loading">Loading real top losers...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nifty / BankNifty Live Data -->
+    <section class="indices-section" id="indices">
+        <div class="container">
+            <div class="section-header">
+                <h2>📈 Live Indices Data</h2>
+            </div>
+            <div class="indices-grid">
+                <div class="index-card">
+                    <h3>NIFTY 50</h3>
+                    <div class="index-value" id="niftyLive">--</div>
+                    <div class="index-details" id="niftyDetails">
+                        <div>Change: <span id="niftyChangeLive">--</span></div>
+                        <div>Volume: <span id="niftyVolume">--</span></div>
+                    </div>
+                </div>
+                <div class="index-card">
+                    <h3>BANK NIFTY</h3>
+                    <div class="index-value" id="bankniftyLive">--</div>
+                    <div class="index-details" id="bankniftyDetails">
+                        <div>Change: <span id="bankniftyChangeLive">--</span></div>
+                        <div>Volume: <span id="bankniftyVolume">--</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Futures OI Panel -->
+    <section class="oi-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>📊 Futures Open Interest</h2>
+            </div>
+            <div class="oi-grid" id="futuresOI">
+                <div class="loading">Loading OI data...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heatmap -->
+    <section class="heatmap-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Market Heatmap</h2>
+            </div>
+            <div class="heatmap-container" id="heatmap">
+                <div class="loading">Loading heatmap...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Explanation -->
+    <section class="strategy-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🎯 Trading Strategy</h2>
+            </div>
+            <div class="strategy-content">
+                <div class="strategy-card">
+                    <h3>Possible Top Gainer (Bullish)</h3>
+                    <ul>
+                        <li>✅ Positive news / upgrades / strong sentiment</li>
+                        <li>✅ Sector strong & outperforming</li>
+                        <li>✅ OI ↑ ≥ +3% (Long Buildup)</li>
+                        <li>✅ Above EMA200</li>
+                        <li>✅ Above VWAP</li>
+                        <li>✅ Opens above R4 + gap-up ≥ +2%</li>
+                        <li>✅ First 2 green 5-min candles</li>
+                        <li>✅ Volume spike ≥ 3× average</li>
+                        <li>✅ Delivery % increasing (accumulation)</li>
+                        <li>✅ Last 1 Week sideways → breakout</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <h3>Possible Top Loser (Bearish)</h3>
+                    <ul>
+                        <li>✅ Negative news / downgrade / weak sentiment</li>
+                        <li>✅ Sector weak & underperforming</li>
+                        <li>✅ OI ↑ ≥ +3% (Short Buildup)</li>
+                        <li>✅ Below EMA200</li>
+                        <li>✅ Below VWAP</li>
+                        <li>✅ Opens below S4 + gap-down ≥ –2%</li>
+                        <li>✅ First 2 red 5-min candles</li>
+                        <li>✅ Volume spike ≥ 3× average selling</li>
+                        <li>✅ Delivery % decreasing</li>
+                        <li>✅ Last 1 Week sideways → breakdown</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo / Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>💰 Pricing Plans</h2>
+                <p>Choose the plan that works for you</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free Demo</h3>
+                    <div class="price">₹0</div>
+                    <p>1 Day Full Access</p>
+                    <ul>
+                        <li>✅ All scanner features</li>
+                        <li>✅ Real-time data</li>
+                        <li>✅ Strategy analysis</li>
+                        <li>⏱️ Valid for 24 hours</li>
+                    </ul>
+                    <button class="btn-primary" id="activateDemoBtn">Get 1-Day Free Demo</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge">Popular</div>
+                    <h3>Monthly Plan</h3>
+                    <div class="price">₹1,999<span>/month</span></div>
+                    <p>Full Real-Time Access</p>
+                    <ul>
+                        <li>✅ Unlimited real-time data</li>
+                        <li>✅ All scanner features</li>
+                        <li>✅ Priority support</li>
+                        <li>✅ WebSocket updates</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPaymentModal(1999, 'monthly')">Subscribe Now</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>5 Months Plan</h3>
+                    <div class="price">₹7,999<span>/5 months</span></div>
+                    <p>Best Value</p>
+                    <ul>
+                        <li>✅ Save ₹996 (20% off)</li>
+                        <li>✅ All monthly features</li>
+                        <li>✅ Extended support</li>
+                        <li>✅ Priority updates</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPaymentModal(7999, '5months')">Subscribe Now</button>
+                </div>
+            </div>
+            <div class="payment-info">
+                <p><strong>Payment Method:</strong> UPI Only</p>
+                <p><strong>UPI ID:</strong> 9424830991-3@ybl</p>
+                <p><strong>Name:</strong> Unique Valuer and Engineers</p>
+                <p><small>Access activated within 15 minutes after payment verification</small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Complete Payment</h2>
+            <div class="payment-details">
+                <p>Amount: <strong id="paymentAmount">₹0</strong></p>
+                <p>Plan: <strong id="paymentPlan">--</strong></p>
+                <div class="payment-instructions">
+                    <h3>Payment Instructions:</h3>
+                    <ol>
+                        <li>Send payment to UPI ID: <strong>9424830991-3@ybl</strong></li>
+                        <li>Name: <strong>Unique Valuer and Engineers</strong></li>
+                        <li>Enter your transaction ID below</li>
+                        <li>Access will be activated within 15 minutes</li>
+                    </ol>
+                </div>
+                <form id="paymentForm">
+                    <input type="text" id="transactionId" placeholder="Enter Transaction ID" required>
+                    <input type="text" id="upiId" placeholder="Your UPI ID (optional)">
+                    <button type="submit" class="btn-primary">Submit Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Status Monitor -->
+    <div class="api-status" id="apiStatusBar">
+        <div class="container">
+            <span>API Status: <span id="apiStatusText">Checking...</span></span>
+        </div>
+    </div>
+
+    <script src="src/api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

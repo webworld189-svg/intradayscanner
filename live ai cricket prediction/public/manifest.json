@@ -1,0 +1,43 @@
+{
+  "name": "Cricket AI Prediction",
+  "short_name": "Cricket AI",
+  "description": "Real-Time AI Cricket Predictions",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F1F",
+  "theme_color": "#00B4FF",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["sports", "entertainment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Live Matches",
+      "short_name": "Live",
+      "description": "View live cricket matches",
+      "url": "/matches?filter=live",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Predictions",
+      "short_name": "Predictions",
+      "description": "View AI predictions",
+      "url": "/predictions",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+

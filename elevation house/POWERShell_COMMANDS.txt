@@ -1,0 +1,18 @@
+# Copy these commands ONE BY ONE in PowerShell:
+
+# 1. Navigate to project folder
+cd "c:\xampp\htdocs\elevation house"
+
+# 2. Delete old files
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+Remove-Item package-lock.json -ErrorAction SilentlyContinue
+
+# 3. Clear cache
+npm cache clean --force
+
+# 4. Install dependencies
+npm install
+
+# 5. Start server
+npm run dev
+

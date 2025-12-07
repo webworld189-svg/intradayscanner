@@ -1,0 +1,15 @@
+# Copy these commands ONE BY ONE:
+
+# Step 1: Delete old files
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+Remove-Item package-lock.json -ErrorAction SilentlyContinue
+
+# Step 2: Clear cache
+npm cache clean --force
+
+# Step 3: Install dependencies (यह 3-5 minutes लेगा)
+npm install
+
+# Step 4: Start server
+npm run dev
+

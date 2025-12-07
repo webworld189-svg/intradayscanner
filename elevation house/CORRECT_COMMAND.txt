@@ -1,0 +1,14 @@
+# ✅ सही Command:
+
+npm run dev
+
+# ❌ गलत (जो आपने type किया):
+npm run devnpm run devnpm run devnpm run dev
+
+---
+
+# अब सिर्फ ये type करें:
+npm run dev
+
+# और Enter दबाएं
+
